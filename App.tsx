@@ -40,6 +40,28 @@ export default function App() {
   };
 
   return (
-   <View></View>
+    <View>
+      <Text>My To-do List</Text>
+      <TextInput
+        value={todoText}
+        onChangeText={(text) => setTodoText(text)}
+        placeholder="Enter new to-do"
+      />
+      <Button title="Add to-do" onPress={addTodo} />
+      <Text> Tasks:</Text>
+      <ScrollView style={{ maxHeight: 400 }}>
+        {todos.length === 0 ? (
+          <Text>No to-dos yet. Add one above!</Text>
+        ) : (
+          todos.map((todo) => (
+            <View key={todo.id}>
+              <Text onPress={() => toggleTodo(todo.id)}>
+                {todo.completed ? 'x' : 'o'} {todo.text}
+              </Text>
+            </View>
+          ))
+        )}
+      </ScrollView>
+    </View>
   );
 }
